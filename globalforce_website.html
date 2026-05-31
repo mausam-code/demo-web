@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GlobalForce Nepal – Premier International Manpower Recruitment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --navy: #0B1D3A;
+    --navy-mid: #132847;
+    --navy-light: #1E3A5F;
+    --cream: #FAF6EE;
+    --white: #FFFFFF;
+    --gray: #6B7A8D;
+    --gray-light: #EEF1F5;
+    --red-accent: #C0392B;
+    --text: #1A1A2E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ──── RESET ──── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--cream); color: var(--text); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  ul { list-style: none; }
+  section { display: none; }
+  section.active { display: block; }
+
+  /* ──── SCROLLBAR ──── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ──── NAVBAR ──── */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--navy);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    transition: var(--transition);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 2rem; height: 70px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: var(--font-display); font-size: 1.35rem; font-weight: 700;
+    color: var(--white); letter-spacing: 0.02em;
+  }
+  .logo-icon {
+    width: 42px; height: 42px; background: var(--gold);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 900; color: var(--navy);
+  }
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 0.2rem;
+  }
+  .nav-links li { position: relative; }
+  .nav-links > li > a, .nav-links > li > button {
+    display: block; padding: 0.55rem 0.9rem;
+    color: #CBD5E1; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; border: none; background: none;
+    cursor: pointer; font-family: var(--font-body);
+    transition: color var(--transition);
+    white-space: nowrap;
+  }
+  .nav-links > li > a:hover,
+  .nav-links > li > button:hover,
+  .nav-links > li > a.active,
+  .nav-links > li > button.active { color: var(--gold); }
+
+  /* dropdown */
+  .dropdown {
+    position: absolute; top: 100%; left: 0;
+    background: var(--navy-mid); min-width: 180px;
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    opacity: 0; pointer-events: none;
+    transform: translateY(8px);
+    transition: var(--transition);
+    z-index: 999;
+  }
+  .nav-links li:hover .dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+  .dropdown a {
+    display: block; padding: 0.65rem 1.1rem;
+    color: #CBD5E1; font-size: 0.8rem; font-weight: 400;
+    transition: background var(--transition), color var(--transition);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .dropdown a:hover { background: var(--navy-light); color: var(--gold); }
+
+  /* lang switcher */
+  .lang-switcher {
+    display: flex; align-items: center; gap: 0.3rem; margin-left: 0.5rem;
+  }
+  .lang-btn {
+    padding: 0.3rem 0.65rem; border: 1px solid rgba(201,168,76,0.4);
+    background: transparent; color: #CBD5E1; border-radius: 4px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+    cursor: pointer; font-family: var(--font-body);
+    transition: all var(--transition);
+  }
+  .lang-btn:hover, .lang-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: var(--transition); }
+
+  /* ──── HERO ──── */
+  .hero {
+    min-height: 100vh; background: var(--navy);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 70px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0B1D3A 0%, #1a3464 50%, #0B1D3A 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg, var(--gold) 0, var(--gold) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 30px 30px;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; right: 10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.7; } }
+
+  .hero-content {
+    position: relative; max-width: 1280px; margin: 0 auto;
+    padding: 4rem 2rem; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-label {
+    display: inline-block; background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+    padding: 0.35rem 1rem; border-radius: 30px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 900; color: var(--white); line-height: 1.12;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    color: #94A3B8; font-size: 1.05rem; line-height: 1.8;
+    margin-bottom: 2.5rem; max-width: 480px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+  .btn-primary {
+    padding: 0.85rem 2rem; background: var(--gold); color: var(--navy);
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em;
+    border-radius: 6px; border: none; cursor: pointer;
+    transition: all var(--transition); text-transform: uppercase;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+  .btn-outline {
+    padding: 0.85rem 2rem; background: transparent; color: var(--white);
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em;
+    border-radius: 6px; border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer; transition: all var(--transition); text-transform: uppercase;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px; padding: 1.5rem; text-align: center;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+  }
+  .stat-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .stat-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: var(--gold); }
+  .stat-label { color: #94A3B8; font-size: 0.8rem; font-weight: 500; margin-top: 0.3rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ──── SECTION WRAPPER ──── */
+  .page-section { min-height: 100vh; padding-top: 70px; }
+  .section-hero {
+    background: var(--navy); padding: 5rem 2rem 4rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .section-hero::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .section-hero h1 {
+    font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .section-hero p { color: #94A3B8; max-width: 600px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
+  .section-tag {
+    display: inline-block; color: var(--gold); font-size: 0.75rem;
+    letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ──── CONTENT SECTIONS ──── */
+  .content-wrap { max-width: 1280px; margin: 0 auto; padding: 5rem 2rem; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-img-wrap {
+    position: relative; border-radius: 16px; overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .about-img-bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-icon { font-size: 6rem; opacity: 0.3; }
+  .about-accent {
+    position: absolute; top: -1.5rem; left: -1.5rem;
+    width: 80px; height: 80px; background: var(--gold); border-radius: 12px; opacity: 0.3;
+  }
+  .about-text h2 { font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 1.5rem; color: var(--navy); }
+  .about-text h2 span { color: var(--gold); }
+  .about-text p { color: var(--gray); line-height: 1.8; margin-bottom: 1.2rem; }
+  .about-highlights { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+  .highlight { display: flex; align-items: center; gap: 0.6rem; }
+  .highlight-dot { width: 10px; height: 10px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+  .highlight span { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+
+  /* Services / Specialization cards */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .card {
+    background: var(--white); border-radius: 14px;
+    padding: 2rem; border: 1px solid #E8EDF3;
+    transition: all var(--transition); position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform var(--transition);
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(11,29,58,0.12); }
+  .card:hover::before { transform: scaleX(1); }
+  .card-icon {
+    width: 56px; height: 56px; background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .card h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.7rem; color: var(--navy); }
+  .card p { color: var(--gray); font-size: 0.9rem; line-height: 1.7; }
+
+  /* Section heading */
+  .sec-heading { text-align: center; margin-bottom: 3.5rem; }
+  .sec-heading h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--navy); margin-bottom: 0.7rem; }
+  .sec-heading h2 span { color: var(--gold); }
+  .sec-heading p { color: var(--gray); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+  .gold-line { width: 60px; height: 3px; background: var(--gold); margin: 0.8rem auto 1rem; border-radius: 2px; }
+
+  /* Careers */
+  .jobs-list { display: flex; flex-direction: column; gap: 1rem; }
+  .job-card {
+    background: var(--white); border: 1px solid #E8EDF3;
+    border-radius: 12px; padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap;
+    transition: all var(--transition);
+  }
+  .job-card:hover { box-shadow: 0 8px 30px rgba(11,29,58,0.1); border-color: var(--gold); }
+  .job-info h3 { font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; }
+  .job-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .job-tag {
+    padding: 0.25rem 0.7rem; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .tag-loc { background: #EEF4FF; color: #3B6CC5; }
+  .tag-type { background: #FFF8E8; color: #C9A84C; }
+  .tag-dept { background: #F0FDF4; color: #16A34A; }
+  .apply-btn {
+    padding: 0.6rem 1.4rem; background: var(--navy); color: var(--white);
+    border: none; border-radius: 6px; font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; transition: all var(--transition); white-space: nowrap;
+  }
+  .apply-btn:hover { background: var(--gold); color: var(--navy); }
+
+  /* Blog */
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+  .blog-card { background: var(--white); border-radius: 14px; overflow: hidden; border: 1px solid #E8EDF3; transition: all var(--transition); }
+  .blog-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(11,29,58,0.1); }
+  .blog-img {
+    height: 180px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .blog-body { padding: 1.5rem; }
+  .blog-cat { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .blog-card h3 { font-family: var(--font-display); font-size: 1.1rem; color: var(--navy); margin-bottom: 0.6rem; line-height: 1.4; }
+  .blog-card p { color: var(--gray); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1rem; }
+  .blog-meta { display: flex; align-items: center; gap: 0.8rem; font-size: 0.78rem; color: #9BA8B8; }
+  .blog-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  /* Events */
+  .events-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .event-card {
+    background: var(--white); border-radius: 14px;
+    display: flex; gap: 1.5rem; padding: 1.5rem;
+    border: 1px solid #E8EDF3; align-items: flex-start;
+    transition: all var(--transition);
+  }
+  .event-card:hover { box-shadow: 0 10px 30px rgba(11,29,58,0.1); border-color: var(--gold); }
+  .event-date {
+    background: var(--navy); color: var(--white);
+    border-radius: 10px; padding: 0.8rem 1rem;
+    text-align: center; min-width: 64px;
+    flex-shrink: 0;
+  }
+  .event-date .day { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; line-height: 1; color: var(--gold); }
+  .event-date .month { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94A3B8; margin-top: 0.2rem; }
+  .event-info h3 { font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+  .event-info p { color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+  .event-meta { display: flex; gap: 1rem; margin-top: 0.6rem; flex-wrap: wrap; }
+  .event-meta span { font-size: 0.78rem; color: #9BA8B8; display: flex; align-items: center; gap: 0.3rem; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; }
+  .contact-info h2 { font-family: var(--font-display); font-size: 2rem; color: var(--navy); margin-bottom: 1rem; }
+  .contact-info h2 span { color: var(--gold); }
+  .contact-info p { color: var(--gray); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem; background: var(--white); border-radius: 10px;
+    border: 1px solid #E8EDF3;
+  }
+  .contact-item-icon {
+    width: 40px; height: 40px; background: var(--navy);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-item-text strong { display: block; font-weight: 600; color: var(--navy); margin-bottom: 0.2rem; }
+  .contact-item-text span { color: var(--gray); font-size: 0.88rem; }
+
+  /* Form */
+  .contact-form { background: var(--white); border-radius: 16px; padding: 2.5rem; border: 1px solid #E8EDF3; }
+  .contact-form h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--navy); margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; letter-spacing: 0.02em; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1px solid #D4DCE8; border-radius: 8px;
+    font-family: var(--font-body); font-size: 0.9rem; color: var(--text);
+    background: #FAFBFC; outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%; padding: 0.9rem; background: var(--navy); color: var(--white);
+    border: none; border-radius: 8px; font-family: var(--font-body);
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em;
+    text-transform: uppercase; cursor: pointer; transition: all var(--transition);
+  }
+  .form-submit:hover { background: var(--gold); color: var(--navy); }
+
+  /* ──── FOOTER ──── */
+  footer {
+    background: var(--navy); color: #94A3B8;
+    padding: 3rem 2rem 1.5rem;
+  }
+  .footer-grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem; margin-bottom: 2rem;
+  }
+  .footer-logo { font-family: var(--font-display); font-size: 1.3rem; color: var(--white); margin-bottom: 0.75rem; }
+  .footer-logo span { color: var(--gold); }
+  .footer-about p { font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .footer-socials { display: flex; gap: 0.6rem; }
+  .social-btn {
+    width: 34px; height: 34px; background: rgba(255,255,255,0.08);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; transition: background var(--transition);
+    cursor: pointer;
+  }
+  .social-btn:hover { background: var(--gold); }
+  .footer-col h4 { color: var(--white); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul li a { font-size: 0.85rem; transition: color var(--transition); }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1280px; margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.8rem; flex-wrap: gap;
+  }
+
+  /* ──── AI CHATBOT ──── */
+  #chatbot-trigger {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%; border: none; cursor: pointer;
+    box-shadow: 0 6px 25px rgba(201,168,76,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; z-index: 2000;
+    transition: all var(--transition);
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  #chatbot-trigger:hover { animation: none; transform: scale(1.1); box-shadow: 0 10px 35px rgba(201,168,76,0.6); }
+  .chat-tooltip {
+    position: fixed; bottom: 6.2rem; right: 2rem;
+    background: var(--navy); color: var(--white);
+    padding: 0.5rem 1rem; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 500; white-space: nowrap;
+    border: 1px solid rgba(201,168,76,0.3);
+    z-index: 1999;
+    animation: fadeUp 0.5s 2s both;
+  }
+
+  #chatbot-window {
+    position: fixed; bottom: 6rem; right: 2rem;
+    width: 360px; height: 500px; max-height: 70vh;
+    background: var(--white); border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(11,29,58,0.3);
+    display: none; flex-direction: column; overflow: hidden;
+    z-index: 2001; border: 1px solid #E8EDF3;
+  }
+  #chatbot-window.open { display: flex; }
+
+  .chat-header {
+    background: var(--navy); padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .chat-avatar {
+    width: 38px; height: 38px; background: var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .chat-header-info { flex: 1; }
+  .chat-header-info strong { color: var(--white); font-size: 0.9rem; display: block; }
+  .chat-header-info span { color: #94A3B8; font-size: 0.75rem; }
+  .chat-close {
+    background: none; border: none; color: #94A3B8;
+    font-size: 1.2rem; cursor: pointer; padding: 0.2rem;
+    transition: color var(--transition);
+  }
+  .chat-close:hover { color: var(--white); }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .chat-msg { display: flex; gap: 0.5rem; align-items: flex-end; }
+  .chat-msg.user { flex-direction: row-reverse; }
+  .msg-bubble {
+    max-width: 75%; padding: 0.7rem 1rem;
+    border-radius: 14px; font-size: 0.88rem; line-height: 1.5;
+  }
+  .chat-msg.bot .msg-bubble { background: var(--gray-light); color: var(--text); border-bottom-left-radius: 4px; }
+  .chat-msg.user .msg-bubble { background: var(--navy); color: var(--white); border-bottom-right-radius: 4px; }
+  .msg-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; background: var(--gold); }
+
+  .chat-quick { padding: 0.5rem 1rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .quick-btn {
+    padding: 0.3rem 0.8rem; background: #EEF4FF; color: #3B6CC5;
+    border-radius: 20px; border: none; font-size: 0.75rem; font-weight: 600;
+    cursor: pointer; transition: all var(--transition);
+  }
+  .quick-btn:hover { background: var(--navy); color: var(--white); }
+
+  .chat-input-wrap {
+    padding: 0.75rem 1rem; border-top: 1px solid #E8EDF3;
+    display: flex; gap: 0.5rem;
+  }
+  .chat-input {
+    flex: 1; padding: 0.6rem 1rem; border: 1px solid #D4DCE8;
+    border-radius: 20px; font-family: var(--font-body); font-size: 0.85rem;
+    outline: none; transition: border-color var(--transition);
+  }
+  .chat-input:focus { border-color: var(--gold); }
+  .chat-send {
+    width: 36px; height: 36px; background: var(--navy);
+    border: none; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; color: var(--white); transition: background var(--transition);
+  }
+  .chat-send:hover { background: var(--gold); color: var(--navy); }
+
+  /* typing indicator */
+  .typing { display: flex; gap: 4px; align-items: center; padding: 0.7rem 1rem; }
+  .typing span { width: 6px; height: 6px; background: #94A3B8; border-radius: 50%; animation: typingDot 1.4s infinite both; }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingDot { 0%,80%,100% { transform:scale(0.6); opacity:0.4; } 40% { transform:scale(1); opacity:1; } }
+
+  /* ──── RESPONSIVE ──── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0;
+      background: var(--navy); flex-direction: column; padding: 1rem;
+      gap: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links > li > a, .nav-links > li > button { padding: 0.75rem 1rem; font-size: 0.9rem; }
+    .lang-switcher { margin-left: 0; padding: 0.5rem 1rem 1rem; }
+    .dropdown { position: static; opacity: 1; pointer-events: all; transform: none; box-shadow: none; border-top: none; margin-left: 1rem; }
+    .hamburger { display: flex; }
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    #chatbot-window { width: calc(100vw - 2rem); right: 1rem; bottom: 5rem; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ──── RTL support ──── */
+  [dir="rtl"] .about-accent { left: auto; right: -1.5rem; }
+  [dir="rtl"] .nav-inner { flex-direction: row-reverse; }
+  [dir="rtl"] .dropdown { left: auto; right: 0; }
+
+  /* gradient bgs for sections */
+  .bg-cream { background: var(--cream); }
+  .bg-white { background: var(--white); }
+  .bg-navy { background: var(--navy); }
+  .bg-strip {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    padding: 5rem 2rem; text-align: center;
+  }
+  .bg-strip h2 { font-family: var(--font-display); font-size: 2rem; color: var(--white); margin-bottom: 1rem; }
+  .bg-strip p { color: #94A3B8; max-width: 560px; margin: 0 auto 2rem; line-height: 1.7; }
+
+  /* notification badge */
+  .notif-badge {
+    position: absolute; top: -4px; right: -4px;
+    width: 18px; height: 18px; background: var(--red-accent);
+    border-radius: 50%; font-size: 0.65rem; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; border: 2px solid white;
+  }
+  #chatbot-trigger { position: fixed; }
+  .trigger-wrap { position: fixed; bottom: 2rem; right: 2rem; z-index: 2000; }
+</style>
+</head>
+<body>
+
+<!-- ══════ NAVBAR ══════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">GF</div>
+      Global<span>Force</span> Nepal
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="active" id="nav-home" data-i18n="nav_home">Home</a></li>
+      <li>
+        <a href="#" onclick="showPage('about')" id="nav-about" data-i18n="nav_about">About Us ▾</a>
+        <div class="dropdown">
+          <a href="#" onclick="showPage('about')">Our Story</a>
+          <a href="#" onclick="showPage('about')">Awards & Recognition</a>
+          <a href="#" onclick="showPage('about')">Our Services</a>
+          <a href="#" onclick="showPage('about')">Testimonials</a>
+        </div>
+      </li>
+      <li><a href="#" onclick="showPage('specialization')" id="nav-spec" data-i18n="nav_spec">Area of Specialization</a></li>
+      <li><a href="#" onclick="showPage('careers')" id="nav-careers" data-i18n="nav_careers">Careers</a></li>
+      <li>
+        <a href="#" onclick="showPage('blog')" id="nav-blog" data-i18n="nav_blog">Blog ▾</a>
+        <div class="dropdown">
+          <a href="#" onclick="showPage('blog')">Articles</a>
+          <a href="#" onclick="showPage('blog')">Industry News</a>
+          <a href="#" onclick="showPage('blog')">HR Insights</a>
+        </div>
+      </li>
+      <li>
+        <a href="#" onclick="showPage('events')" id="nav-events" data-i18n="nav_events">Events ▾</a>
+        <div class="dropdown">
+          <a href="#" onclick="showPage('events')">Upcoming Events</a>
+          <a href="#" onclick="showPage('events')">Media Gallery</a>
+          <a href="#" onclick="showPage('events')">We Care</a>
+        </div>
+      </li>
+      <li><a href="#" onclick="showPage('contact')" id="nav-contact" data-i18n="nav_contact">Contact Us</a></li>
+      <li class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('ar')">عربى</button>
+        <button class="lang-btn" onclick="setLang('ne')">नेपाली</button>
+      </li>
+    </ul>
+
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════ HOME PAGE ══════ -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-label" data-i18n="hero_label">🌍 Nepal's Premier Manpower Firm</div>
+        <h1 data-i18n="hero_h1">Building <em>Global Careers,</em> Powering World-Class Teams</h1>
+        <p data-i18n="hero_p">GlobalForce Nepal connects exceptional talent from Nepal with leading employers across the Gulf, Middle East, and beyond — with integrity, compliance, and care.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('contact')" data-i18n="hero_btn1">Get a Free Consultation</button>
+          <button class="btn-outline" onclick="showPage('about')" data-i18n="hero_btn2">Discover Our Story</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-label" data-i18n="stat1">Years of Excellence</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">50K+</div>
+          <div class="stat-label" data-i18n="stat2">Candidates Placed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">35+</div>
+          <div class="stat-label" data-i18n="stat3">Global Offices</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">500+</div>
+          <div class="stat-label" data-i18n="stat4">Corporate Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services strip -->
+  <div class="content-wrap bg-cream">
+    <div class="sec-heading">
+      <div class="section-tag" data-i18n="services_tag">What We Do</div>
+      <h2 data-i18n="services_h">Our Core <span>Services</span></h2>
+      <div class="gold-line"></div>
+      <p data-i18n="services_p">End-to-end workforce solutions designed for global businesses</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3 data-i18n="svc1_h">International Recruitment</h3>
+        <p data-i18n="svc1_p">Sourcing, screening, and deploying skilled manpower globally across multiple sectors and countries.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3 data-i18n="svc2_h">HR Administration</h3>
+        <p data-i18n="svc2_p">Complete HR policy management, employee records, termination guidance and regulatory compliance.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <h3 data-i18n="svc3_h">Employee Management</h3>
+        <p data-i18n="svc3_p">Payroll, banking, insurance, government IDs, and ongoing employee lifecycle management.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3 data-i18n="svc4_h">HR Consulting</h3>
+        <p data-i18n="svc4_p">Strategic workforce planning, change management, and government regulation advisory services.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Strip -->
+  <div class="bg-strip">
+    <h2 data-i18n="cta_h">Ready to Build Your Dream Team?</h2>
+    <p data-i18n="cta_p">Partner with GlobalForce Nepal for reliable, ethical, and efficient international recruitment solutions.</p>
+    <button class="btn-primary" onclick="showPage('contact')" data-i18n="cta_btn">Contact Us Today</button>
+  </div>
+</section>
+
+<!-- ══════ ABOUT PAGE ══════ -->
+<section id="about" class="page-section">
+  <div class="section-hero">
+    <div class="section-tag" data-i18n="about_tag">Who We Are</div>
+    <h1 data-i18n="about_h1">About GlobalForce Nepal</h1>
+    <p data-i18n="about_p">Two decades of trust, excellence, and global reach in manpower solutions</p>
+  </div>
+  <div class="content-wrap bg-cream">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-accent"></div>
+        <div class="about-img-bg">
+          <div class="about-img-icon">🏢</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-tag" data-i18n="our_story">Our Story</div>
+        <h2 data-i18n="about_h2">Nepal's Most <span>Trusted</span> Recruitment Partner</h2>
+        <p data-i18n="about_desc1">Founded in Kathmandu over two decades ago, GlobalForce Nepal has grown into one of the region's most respected international manpower recruitment firms. We serve employers across UAE, Saudi Arabia, Kuwait, Qatar, Bahrain, Malaysia, and beyond.</p>
+        <p data-i18n="about_desc2">Our commitment is simple: ethical recruitment, transparent processes, and lifelong support for every candidate we place. We hold government accreditation from the Department of Foreign Employment (DOFE) and comply fully with Nepal's labor laws and international standards.</p>
+        <div class="about-highlights">
+          <div class="highlight"><div class="highlight-dot"></div><span data-i18n="hl1">DOFE Licensed</span></div>
+          <div class="highlight"><div class="highlight-dot"></div><span data-i18n="hl2">ISO Certified</span></div>
+          <div class="highlight"><div class="highlight-dot"></div><span data-i18n="hl3">Award-Winning</span></div>
+          <div class="highlight"><div class="highlight-dot"></div><span data-i18n="hl4">24/7 Support</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="content-wrap bg-white" style="padding-top:0;">
+    <div class="sec-heading">
+      <div class="section-tag">Our Values</div>
+      <h2>Why Choose <span>GlobalForce?</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon">⚖️</div><h3>Ethical Recruitment</h3><p>Zero tolerance for fraud. Full transparency in every step of the process for candidates and employers alike.</p></div>
+      <div class="card"><div class="card-icon">🌟</div><h3>Quality First</h3><p>Rigorous screening and skills verification to ensure only qualified candidates reach our clients.</p></div>
+      <div class="card"><div class="card-icon">🕐</div><h3>On-Time Delivery</h3><p>We understand project timelines. Our streamlined process ensures manpower is deployed on schedule.</p></div>
+      <div class="card"><div class="card-icon">🛡️</div><h3>Worker Protection</h3><p>We advocate for every candidate's rights — fair wages, safe conditions, and proper documentation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SPECIALIZATION PAGE ══════ -->
+<section id="specialization" class="page-section">
+  <div class="section-hero">
+    <div class="section-tag">Industry Expertise</div>
+    <h1 data-i18n="spec_h1">Areas of Specialization</h1>
+    <p>Supplying skilled workforce across 12+ specialized industries worldwide</p>
+  </div>
+  <div class="content-wrap bg-cream">
+    <div class="cards-grid" style="grid-template-columns: repeat(auto-fit,minmax(220px,1fr));">
+      <div class="card"><div class="card-icon">🏗️</div><h3>Construction & Engineering</h3><p>Civil engineers, foremen, welders, carpenters, and general labor for mega projects.</p></div>
+      <div class="card"><div class="card-icon">🏥</div><h3>Healthcare & Medical</h3><p>Nurses, medical assistants, lab technicians, and support staff for hospitals and clinics.</p></div>
+      <div class="card"><div class="card-icon">🍽️</div><h3>Hospitality & F&B</h3><p>Chefs, waitstaff, housekeeping, and hotel management professionals.</p></div>
+      <div class="card"><div class="card-icon">🏭</div><h3>Manufacturing & Industry</h3><p>Production workers, machine operators, quality controllers, and line supervisors.</p></div>
+      <div class="card"><div class="card-icon">🛒</div><h3>Retail & Sales</h3><p>Store managers, sales associates, cashiers, and visual merchandisers.</p></div>
+      <div class="card"><div class="card-icon">🔌</div><h3>Oil & Gas / Energy</h3><p>Technicians, pipefitters, safety officers, and offshore support crew.</p></div>
+      <div class="card"><div class="card-icon">🚛</div><h3>Logistics & Transport</h3><p>Drivers, warehouse staff, logistics coordinators, and freight handlers.</p></div>
+      <div class="card"><div class="card-icon">🔒</div><h3>Security Services</h3><p>Trained security guards, CCTV operators, and safety personnel.</p></div>
+      <div class="card"><div class="card-icon">🧹</div><h3>Facility Management</h3><p>Cleaning, maintenance, landscaping, and facilities operation teams.</p></div>
+      <div class="card"><div class="card-icon">💻</div><h3>IT & Technology</h3><p>Software developers, network engineers, data analysts, and IT support.</p></div>
+      <div class="card"><div class="card-icon">✈️</div><h3>Aviation Support</h3><p>Ground crew, baggage handlers, airport service agents, and cabin crew.</p></div>
+      <div class="card"><div class="card-icon">🎓</div><h3>Education & Training</h3><p>Teachers, tutors, instructors, and education administrators.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CAREERS PAGE ══════ -->
+<section id="careers" class="page-section">
+  <div class="section-hero">
+    <div class="section-tag">Join Our Team</div>
+    <h1 data-i18n="careers_h1">Careers at GlobalForce</h1>
+    <p>Build your career with one of Nepal's fastest-growing HR companies</p>
+  </div>
+  <div class="content-wrap bg-cream">
+    <div class="sec-heading">
+      <h2>Current <span>Open Positions</span></h2>
+      <div class="gold-line"></div>
+      <p>We're hiring passionate professionals who want to make a global impact</p>
+    </div>
+    <div class="jobs-list">
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Senior Recruitment Consultant</h3>
+          <div class="job-tags">
+            <span class="job-tag tag-loc">📍 Kathmandu</span>
+            <span class="job-tag tag-type">Full-time</span>
+            <span class="job-tag tag-dept">Recruitment</span>
+          </div>
+        </div>
+        <button class="apply-btn" onclick="openApply('Senior Recruitment Consultant')">Apply Now</button>
+      </div>
+      <div class="job-card">
+        <div class="job-info">
+          <h3>International Business Development Manager</h3>
+          <div class="job-tags">
+            <span class="job-tag tag-loc">📍 Dubai / Remote</span>
+            <span class="job-tag tag-type">Full-time</span>
+            <span class="job-tag tag-dept">Sales & BD</span>
+          </div>
+        </div>
+        <button class="apply-btn" onclick="openApply('BD Manager')">Apply Now</button>
+      </div>
+      <div class="job-card">
+        <div class="job-info">
+          <h3>HR Operations Executive</h3>
+          <div class="job-tags">
+            <span class="job-tag tag-loc">📍 Kathmandu</span>
+            <span class="job-tag tag-type">Full-time</span>
+            <span class="job-tag tag-dept">HR</span>
+          </div>
+        </div>
+        <button class="apply-btn" onclick="openApply('HR Operations Executive')">Apply Now</button>
+      </div>
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Visa & Immigration Coordinator</h3>
+          <div class="job-tags">
+            <span class="job-tag tag-loc">📍 Kathmandu</span>
+            <span class="job-tag tag-type">Full-time</span>
+            <span class="job-tag tag-dept">Compliance</span>
+          </div>
+        </div>
+        <button class="apply-btn" onclick="openApply('Visa Coordinator')">Apply Now</button>
+      </div>
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Digital Marketing Specialist</h3>
+          <div class="job-tags">
+            <span class="job-tag tag-loc">📍 Kathmandu</span>
+            <span class="job-tag tag-type">Full-time</span>
+            <span class="job-tag tag-dept">Marketing</span>
+          </div>
+        </div>
+        <button class="apply-btn" onclick="openApply('Digital Marketing Specialist')">Apply Now</button>
+      </div>
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Candidate Welfare Officer</h3>
+          <div class="job-tags">
+            <span class="job-tag tag-loc">📍 Riyadh / Kathmandu</span>
+            <span class="job-tag tag-type">Full-time</span>
+            <span class="job-tag tag-dept">Welfare</span>
+          </div>
+        </div>
+        <button class="apply-btn" onclick="openApply('Welfare Officer')">Apply Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ BLOG PAGE ══════ -->
+<section id="blog" class="page-section">
+  <div class="section-hero">
+    <div class="section-tag">Insights & News</div>
+    <h1 data-i18n="blog_h1">Our Blog</h1>
+    <p>Stay informed with the latest trends in global HR, recruitment, and labor migration</p>
+  </div>
+  <div class="content-wrap bg-cream">
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#0B1D3A,#1E3A5F);">📊</div>
+        <div class="blog-body">
+          <div class="blog-cat">HR Trends</div>
+          <h3>Top Skills in Demand Across the Gulf in 2026</h3>
+          <p>A look at the most sought-after roles in UAE, Saudi Arabia, and Kuwait this year and how Nepal can fill the gap.</p>
+          <div class="blog-meta">
+            <span>📅 May 2026</span><span>⏱ 5 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#C9A84C,#8B6914);">⚖️</div>
+        <div class="blog-body">
+          <div class="blog-cat">Compliance</div>
+          <h3>Understanding Nepal's Foreign Employment Act: What Every Worker Should Know</h3>
+          <p>A plain-language breakdown of workers' rights and legal protections before going abroad.</p>
+          <div class="blog-meta">
+            <span>📅 Apr 2026</span><span>⏱ 7 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#1a4731,#2d7a56);">🌍</div>
+        <div class="blog-body">
+          <div class="blog-cat">Migration Insights</div>
+          <h3>Remittance Trends: How Overseas Nepali Workers Are Driving Economic Growth</h3>
+          <p>An analysis of remittance data and its impact on Nepal's GDP and household incomes.</p>
+          <div class="blog-meta">
+            <span>📅 Mar 2026</span><span>⏱ 6 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#3B1F6A,#6B35B5);">🤖</div>
+        <div class="blog-body">
+          <div class="blog-cat">Technology</div>
+          <h3>How AI is Transforming International Recruitment in 2026</h3>
+          <p>From CV screening to video interviews — the tech reshaping how companies find global talent.</p>
+          <div class="blog-meta">
+            <span>📅 Feb 2026</span><span>⏱ 4 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#5C2020,#C0392B);">🏅</div>
+        <div class="blog-body">
+          <div class="blog-cat">Company News</div>
+          <h3>GlobalForce Nepal Wins Best Recruitment Agency Award 2025</h3>
+          <p>We are proud to share our latest recognition for excellence in overseas manpower recruitment.</p>
+          <div class="blog-meta">
+            <span>📅 Jan 2026</span><span>⏱ 3 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#1a3464,#2E5FA3);">📝</div>
+        <div class="blog-body">
+          <div class="blog-cat">Career Tips</div>
+          <h3>How to Prepare for a Foreign Job Interview: A Complete Guide</h3>
+          <p>Tips on CV writing, interview skills, and documentation for Nepali job seekers going abroad.</p>
+          <div class="blog-meta">
+            <span>📅 Dec 2025</span><span>⏱ 8 min read</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ EVENTS PAGE ══════ -->
+<section id="events" class="page-section">
+  <div class="section-hero">
+    <div class="section-tag">Events & Media</div>
+    <h1 data-i18n="events_h1">Events & Activities</h1>
+    <p>Join us at trade shows, recruitment drives, and community welfare programs</p>
+  </div>
+  <div class="content-wrap bg-cream">
+    <div class="sec-heading">
+      <h2>Upcoming <span>Events</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="events-list">
+      <div class="event-card">
+        <div class="event-date"><div class="day">15</div><div class="month">Jun</div></div>
+        <div class="event-info">
+          <h3>Gulf Recruitment Drive – Kathmandu</h3>
+          <p>Open interviews for hospitality, construction, and facility management roles in UAE and Saudi Arabia. Bring your CV and qualifications.</p>
+          <div class="event-meta">
+            <span>📍 Hotel Annapurna, Kathmandu</span>
+            <span>🕘 9:00 AM – 5:00 PM</span>
+            <span>👥 Free Entry</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date"><div class="day">22</div><div class="month">Jun</div></div>
+        <div class="event-info">
+          <h3>Worker Welfare & Rights Awareness Workshop</h3>
+          <p>A free workshop for prospective overseas workers on labor rights, safe migration, and avoiding recruitment fraud.</p>
+          <div class="event-meta">
+            <span>📍 GlobalForce Training Center, Lalitpur</span>
+            <span>🕘 10:00 AM – 1:00 PM</span>
+            <span>👥 Free Entry</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date"><div class="day">10</div><div class="month">Jul</div></div>
+        <div class="event-info">
+          <h3>International HR & Manpower Summit 2026</h3>
+          <p>A premier industry summit bringing together recruitment leaders, HR professionals, and government officials from Nepal and abroad.</p>
+          <div class="event-meta">
+            <span>📍 Hyatt Regency, Kathmandu</span>
+            <span>🕘 9:00 AM – 6:00 PM</span>
+            <span>👥 Registration Required</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date"><div class="day">18</div><div class="month">Jul</div></div>
+        <div class="event-info">
+          <h3>Healthcare Recruitment Open Day – Nurses & Paramedics</h3>
+          <p>Interviews and on-spot selection for qualified nurses, lab technicians, and medical support staff for Gulf hospitals.</p>
+          <div class="event-meta">
+            <span>📍 Pokhara & Kathmandu</span>
+            <span>🕘 8:00 AM – 4:00 PM</span>
+            <span>👥 Walk-In</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONTACT PAGE ══════ -->
+<section id="contact" class="page-section">
+  <div class="section-hero">
+    <div class="section-tag">Get In Touch</div>
+    <h1 data-i18n="contact_h1">Contact Us</h1>
+    <p>We're here to help — reach out for recruitment, partnerships, or general enquiries</p>
+  </div>
+  <div class="content-wrap bg-cream">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag">Reach Out</div>
+        <h2>Let's Start a <span>Conversation</span></h2>
+        <p>Whether you're an employer looking for reliable manpower or a job seeker exploring opportunities abroad, our team is ready to assist you every step of the way.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Head Office</strong>
+              <span>New Baneshwor, Kathmandu 44600, Nepal</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <strong>Phone / WhatsApp</strong>
+              <span>+977-1-4780001 | +977-9841234567</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>info@globalforcenepal.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕘</div>
+            <div class="contact-item-text">
+              <strong>Office Hours</strong>
+              <span>Sun–Fri: 9:00 AM – 6:00 PM (NST)</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🏛️</div>
+            <div class="contact-item-text">
+              <strong>License</strong>
+              <span>DOFE License No. 1234/056 | Registered in Nepal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" placeholder="Ram" id="cf-first"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" placeholder="Sharma" id="cf-last"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" placeholder="ram@example.com" id="cf-email"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+977-98..." id="cf-phone"/>
+        </div>
+        <div class="form-group">
+          <label>I Am A...</label>
+          <select id="cf-type">
+            <option>-- Select --</option>
+            <option>Job Seeker / Candidate</option>
+            <option>Employer / Company</option>
+            <option>Media / Press</option>
+            <option>Partner / Agent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message *</label>
+          <textarea placeholder="Tell us how we can help you..." id="cf-msg"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitContact()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──── FOOTER (shown on all pages) ──── -->
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div class="footer-about">
+      <div class="footer-logo">Global<span>Force</span> Nepal</div>
+      <p>Nepal's most trusted overseas manpower recruitment company — connecting talent with opportunity since 2005. DOFE Licensed. Ethically operated.</p>
+      <div class="footer-socials">
+        <div class="social-btn">f</div>
+        <div class="social-btn">in</div>
+        <div class="social-btn">tw</div>
+        <div class="social-btn">yt</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+        <li><a href="#" onclick="showPage('specialization')">Specialization</a></li>
+        <li><a href="#" onclick="showPage('careers')">Careers</a></li>
+        <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+        <li><a href="#" onclick="showPage('events')">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">International Recruitment</a></li>
+        <li><a href="#">HR Administration</a></li>
+        <li><a href="#">Employee Management</a></li>
+        <li><a href="#">HR Consulting</a></li>
+        <li><a href="#">Visa Processing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">New Baneshwor, Kathmandu</a></li>
+        <li><a href="#">+977-1-4780001</a></li>
+        <li><a href="#">info@globalforcenepal.com</a></li>
+        <li><a href="#" onclick="showPage('contact')">Send a Message</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GlobalForce Nepal Pvt. Ltd. All rights reserved.</span>
+    <span>DOFE License No. 1234/056 | Privacy Policy | Terms of Service</span>
+  </div>
+</footer>
+
+<!-- ══════ AI CHATBOT ══════ -->
+<div class="trigger-wrap">
+  <div class="chat-tooltip" id="chatTooltip">💬 How can I help you?</div>
+  <button id="chatbot-trigger" onclick="toggleChat()" title="AI Help">🤖
+    <div class="notif-badge">1</div>
+  </button>
+</div>
+
+<div id="chatbot-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-header-info">
+      <strong>GlobalForce AI Assistant</strong>
+      <span>🟢 Online — here to help!</span>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">
+      <div class="msg-avatar">🤖</div>
+      <div class="msg-bubble">Namaste! 🙏 I'm the GlobalForce AI assistant. How can I help you today? You can ask me about jobs abroad, our services, recruitment process, or anything else!</div>
+    </div>
+  </div>
+  <div class="chat-quick" id="quickReplies">
+    <button class="quick-btn" onclick="quickMsg('Jobs available abroad')">Jobs abroad</button>
+    <button class="quick-btn" onclick="quickMsg('How to apply?')">How to apply?</button>
+    <button class="quick-btn" onclick="quickMsg('Required documents')">Documents needed</button>
+    <button class="quick-btn" onclick="quickMsg('Contact an agent')">Contact agent</button>
+  </div>
+  <div class="chat-input-wrap">
+    <input class="chat-input" id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <button class="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- Apply Modal -->
+<div id="applyModal" style="display:none;position:fixed;inset:0;background:rgba(11,29,58,0.7);z-index:3000;align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:16px;padding:2.5rem;max-width:480px;width:90%;position:relative;animation:fadeUp 0.3s ease;">
+    <button onclick="closeApply()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#666;">✕</button>
+    <h2 style="font-family:var(--font-display);color:var(--navy);margin-bottom:0.5rem;">Apply Now</h2>
+    <p style="color:var(--gray);font-size:0.9rem;margin-bottom:1.5rem;" id="applyJobTitle">Position: —</p>
+    <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"/></div>
+    <div class="form-group"><label>Email *</label><input type="email" placeholder="your@email.com"/></div>
+    <div class="form-group"><label>Phone *</label><input type="tel" placeholder="+977-98..."/></div>
+    <div class="form-group"><label>Cover Letter</label><textarea placeholder="Tell us about yourself..." style="min-height:80px;"></textarea></div>
+    <button class="form-submit" onclick="submitApply()">Submit Application →</button>
+  </div>
+</div>
+
+<script>
+// ══════ PAGE NAVIGATION ══════
+function showPage(pageId) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  const page = document.getElementById(pageId);
+  if (page) { page.classList.add('active'); window.scrollTo({top:0, behavior:'smooth'}); }
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + pageId);
+  if (navEl) navEl.classList.add('active');
+  // close mobile menu
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// ══════ MOBILE MENU ══════
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ══════ LANGUAGE SWITCHER ══════
+const translations = {
+  en: {
+    nav_home:'Home', nav_about:'About Us ▾', nav_spec:'Area of Specialization',
+    nav_careers:'Careers', nav_blog:'Blog ▾', nav_events:'Events ▾', nav_contact:'Contact Us',
+    hero_label:"🌍 Nepal's Premier Manpower Firm",
+    hero_h1:'Building <em>Global Careers,</em> Powering World-Class Teams',
+    hero_p:'GlobalForce Nepal connects exceptional talent from Nepal with leading employers across the Gulf, Middle East, and beyond — with integrity, compliance, and care.',
+    hero_btn1:'Get a Free Consultation', hero_btn2:'Discover Our Story',
+    stat1:'Years of Excellence', stat2:'Candidates Placed', stat3:'Global Offices', stat4:'Corporate Clients',
+    services_tag:'What We Do', services_h:'Our Core <span>Services</span>',
+    services_p:'End-to-end workforce solutions designed for global businesses',
+    svc1_h:'International Recruitment', svc1_p:'Sourcing, screening, and deploying skilled manpower globally across multiple sectors.',
+    svc2_h:'HR Administration', svc2_p:'Complete HR policy management, employee records, and regulatory compliance.',
+    svc3_h:'Employee Management', svc3_p:'Payroll, banking, insurance, and ongoing employee lifecycle management.',
+    svc4_h:'HR Consulting', svc4_p:'Strategic workforce planning, change management, and advisory services.',
+    cta_h:'Ready to Build Your Dream Team?',
+    cta_p:'Partner with GlobalForce Nepal for reliable, ethical, and efficient international recruitment solutions.',
+    cta_btn:'Contact Us Today',
+    about_tag:'Who We Are', about_h1:'About GlobalForce Nepal',
+    about_p:'Two decades of trust, excellence, and global reach in manpower solutions',
+    our_story:'Our Story', about_h2:'Nepal\'s Most <span>Trusted</span> Recruitment Partner',
+    about_desc1:'Founded in Kathmandu over two decades ago, GlobalForce Nepal has grown into one of the region\'s most respected international manpower recruitment firms.',
+    about_desc2:'Our commitment: ethical recruitment, transparent processes, and lifelong support for every candidate we place.',
+    hl1:'DOFE Licensed', hl2:'ISO Certified', hl3:'Award-Winning', hl4:'24/7 Support',
+    spec_h1:'Areas of Specialization', careers_h1:'Careers at GlobalForce',
+    blog_h1:'Our Blog', events_h1:'Events & Activities', contact_h1:'Contact Us',
+  },
+  ar: {
+    nav_home:'الرئيسية', nav_about:'من نحن ▾', nav_spec:'مجالات التخصص',
+    nav_careers:'وظائف', nav_blog:'المدونة ▾', nav_events:'الفعاليات ▾', nav_contact:'اتصل بنا',
+    hero_label:"🌍 شركة القوى العاملة الرائدة في نيبال",
+    hero_h1:'بناء <em>مسارات مهنية عالمية،</em> وتمكين فرق عالمية المستوى',
+    hero_p:'تربط GlobalForce Nepal المواهب المتميزة من نيبال بأبرز أصحاب العمل في الخليج والشرق الأوسط.',
+    hero_btn1:'احصل على استشارة مجانية', hero_btn2:'اكتشف قصتنا',
+    stat1:'سنوات من التميز', stat2:'مرشح موظف', stat3:'مكاتب عالمية', stat4:'عملاء من الشركات',
+    services_tag:'ما نفعله', services_h:'خدماتنا <span>الأساسية</span>',
+    services_p:'حلول القوى العاملة الشاملة المصممة للأعمال العالمية',
+    svc1_h:'التوظيف الدولي', svc1_p:'التوريد والفرز ونشر القوى العاملة المهرة على مستوى عالمي.',
+    svc2_h:'إدارة الموارد البشرية', svc2_p:'إدارة سياسات الموارد البشرية الكاملة وسجلات الموظفين والامتثال.',
+    svc3_h:'إدارة الموظفين', svc3_p:'الرواتب والبنوك والتأمين وإدارة دورة حياة الموظفين.',
+    svc4_h:'استشارات الموارد البشرية', svc4_p:'التخطيط الاستراتيجي للقوى العاملة وخدمات إدارة التغيير.',
+    cta_h:'هل أنت مستعد لبناء فريق أحلامك؟',
+    cta_p:'تشارك مع GlobalForce Nepal للحصول على حلول توظيف دولية موثوقة وأخلاقية وفعالة.',
+    cta_btn:'تواصل معنا اليوم',
+    about_tag:'من نحن', about_h1:'عن GlobalForce Nepal',
+    about_p:'عقدان من الثقة والتميز والوصول العالمي في حلول القوى العاملة',
+    our_story:'قصتنا', about_h2:'الشريك الأكثر <span>موثوقية</span> في التوظيف',
+    about_desc1:'تأسست في كاتماندو منذ أكثر من عقدين، ونمت GlobalForce Nepal لتصبح واحدة من أبرز شركات التوظيف الدولي.',
+    about_desc2:'التزامنا: التوظيف الأخلاقي، والعمليات الشفافة، والدعم مدى الحياة لكل مرشح.',
+    hl1:'مرخصة من DOFE', hl2:'معتمدة ISO', hl3:'حائزة على جوائز', hl4:'دعم 24/7',
+    spec_h1:'مجالات التخصص', careers_h1:'الوظائف في GlobalForce',
+    blog_h1:'مدونتنا', events_h1:'الفعاليات والأنشطة', contact_h1:'اتصل بنا',
+  },
+  ne: {
+    nav_home:'गृहपृष्ठ', nav_about:'हाम्रो बारे ▾', nav_spec:'विशेषज्ञता क्षेत्र',
+    nav_careers:'करियर', nav_blog:'ब्लग ▾', nav_events:'कार्यक्रम ▾', nav_contact:'सम्पर्क',
+    hero_label:"🌍 नेपालको प्रमुख जनशक्ति कम्पनी",
+    hero_h1:'<em>विश्वव्यापी करियर</em> निर्माण, विश्वस्तरीय टिम सशक्तिकरण',
+    hero_p:'GlobalForce Nepal ले नेपालका प्रतिभाशाली कामदारहरूलाई खाडी, मध्यपूर्व र विश्वका प्रमुख नियोक्ताहरूसँग जोड्छ।',
+    hero_btn1:'निःशुल्क परामर्श लिनुहोस्', hero_btn2:'हाम्रो कथा पढ्नुहोस्',
+    stat1:'वर्षको अनुभव', stat2:'भर्ती गरिएका उम्मेद्वार', stat3:'विश्वव्यापी कार्यालय', stat4:'कर्पोरेट ग्राहक',
+    services_tag:'हाम्रा सेवाहरू', services_h:'हाम्रा मुख्य <span>सेवाहरू</span>',
+    services_p:'विश्वव्यापी व्यवसायका लागि सम्पूर्ण जनशक्ति समाधान',
+    svc1_h:'अन्तर्राष्ट्रिय भर्ती', svc1_p:'विभिन्न क्षेत्रमा विश्वव्यापी रूपमा दक्ष जनशक्ति स्रोत, छनोट र परिचालन।',
+    svc2_h:'मानव संसाधन प्रशासन', svc2_p:'पूर्ण HR नीति व्यवस्थापन, कर्मचारी रेकर्ड र नियामक अनुपालन।',
+    svc3_h:'कर्मचारी व्यवस्थापन', svc3_p:'तलब, बैंकिङ, बिमा र कर्मचारी जीवनचक्र व्यवस्थापन।',
+    svc4_h:'HR परामर्श', svc4_p:'रणनीतिक जनशक्ति योजना, परिवर्तन व्यवस्थापन र परामर्श सेवाहरू।',
+    cta_h:'आफ्नो सपनाको टिम बनाउन तयार हुनुहुन्छ?',
+    cta_p:'विश्वसनीय, नैतिक र प्रभावकारी अन्तर्राष्ट्रिय भर्ती समाधानका लागि GlobalForce Nepal सँग साझेदारी गर्नुहोस्।',
+    cta_btn:'आजै सम्पर्क गर्नुहोस्',
+    about_tag:'हाम्रो बारे', about_h1:'GlobalForce Nepal बारे',
+    about_p:'जनशक्ति समाधानमा दुई दशकको विश्वास, उत्कृष्टता र विश्वव्यापी पहुँच',
+    our_story:'हाम्रो कथा', about_h2:'नेपालको सबैभन्दा <span>विश्वसनीय</span> भर्ती साझेदार',
+    about_desc1:'काठमाडौंमा दुई दशक अघि स्थापित, GlobalForce Nepal अन्तर्राष्ट्रिय जनशक्ति भर्तीमा क्षेत्रको सबैभन्दा सम्मानित कम्पनीमध्ये एक बनेको छ।',
+    about_desc2:'हाम्रो प्रतिबद्धता: नैतिक भर्ती, पारदर्शी प्रक्रिया र प्रत्येक उम्मेद्वारका लागि आजीवन समर्थन।',
+    hl1:'DOFE लाइसेन्सप्राप्त', hl2:'ISO प्रमाणित', hl3:'पुरस्कार विजेता', hl4:'२४/७ सहयोग',
+    spec_h1:'विशेषज्ञता क्षेत्रहरू', careers_h1:'GlobalForce मा करियर',
+    blog_h1:'हाम्रो ब्लग', events_h1:'कार्यक्रम र गतिविधिहरू', contact_h1:'सम्पर्क गर्नुहोस्',
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  // RTL for Arabic
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  const map = { en: 0, ar: 1, ne: 2 };
+  document.querySelectorAll('.lang-btn')[map[lang]].classList.add('active');
+}
+
+// ══════ CHAT BOT ══════
+let chatOpen = false;
+const botResponses = {
+  default: ["Thank you for reaching out! Could you tell me more about what you're looking for?","I'd be happy to assist! For urgent matters, please call +977-1-4780001.","Great question! Our team handles this — I'll note your enquiry and an agent will follow up shortly."],
+  jobs: "We currently have openings in construction, hospitality, healthcare, logistics, and more — across UAE, Saudi Arabia, Kuwait, Qatar & Malaysia. Would you like to know more about a specific sector?",
+  apply: "To apply for overseas jobs through GlobalForce Nepal:\n1️⃣ Visit our Careers page\n2️⃣ Select a suitable position\n3️⃣ Submit your CV and documents\n4️⃣ Attend our screening interview\n5️⃣ We handle visa & travel arrangements!\n\nNeed help with any specific step?",
+  documents: "Typical documents required:\n📄 Valid Passport (min. 6 months validity)\n📸 Recent passport-size photos\n🎓 Educational certificates\n💼 Experience letters / references\n🏥 Medical fitness certificate\n\nSpecific roles may require additional documents. Shall I help you with a checklist?",
+  contact: "You can reach us at:\n📞 +977-1-4780001\n📱 +977-9841234567 (WhatsApp)\n✉️ info@globalforcenepal.com\n📍 New Baneshwor, Kathmandu\n\nOur team is available Sun–Fri, 9 AM to 6 PM.",
+};
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatbot-window').classList.toggle('open', chatOpen);
+  document.getElementById('chatTooltip').style.display = chatOpen ? 'none' : 'block';
+  // remove badge
+  const badge = document.querySelector('.notif-badge');
+  if (badge) badge.remove();
+}
+
+function quickMsg(msg) {
+  addMsg(msg, 'user');
+  document.getElementById('quickReplies').style.display = 'none';
+  setTimeout(() => showTyping(() => {
+    let resp;
+    const ml = msg.toLowerCase();
+    if (ml.includes('job') || ml.includes('abroad')) resp = botResponses.jobs;
+    else if (ml.includes('apply') || ml.includes('how')) resp = botResponses.apply;
+    else if (ml.includes('doc')) resp = botResponses.documents;
+    else if (ml.includes('contact') || ml.includes('agent')) resp = botResponses.contact;
+    else resp = botResponses.default[Math.floor(Math.random()*3)];
+    addMsg(resp, 'bot');
+  }), 1000);
+}
+
+function sendMsg() {
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  addMsg(msg, 'user');
+  document.getElementById('quickReplies').style.display = 'none';
+  setTimeout(() => showTyping(() => {
+    const ml = msg.toLowerCase();
+    let resp;
+    if (ml.includes('job') || ml.includes('work') || ml.includes('vacancy') || ml.includes('abroad') || ml.includes('gulf'))
+      resp = botResponses.jobs;
+    else if (ml.includes('apply') || ml.includes('how') || ml.includes('process') || ml.includes('step'))
+      resp = botResponses.apply;
+    else if (ml.includes('doc') || ml.includes('passport') || ml.includes('paper') || ml.includes('certificate'))
+      resp = botResponses.documents;
+    else if (ml.includes('contact') || ml.includes('phone') || ml.includes('email') || ml.includes('agent') || ml.includes('address'))
+      resp = botResponses.contact;
+    else
+      resp = botResponses.default[Math.floor(Math.random()*3)];
+    addMsg(resp, 'bot');
+  }), 900 + Math.random()*600);
+}
+
+function addMsg(text, role) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + role;
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar';
+  avatar.textContent = role === 'bot' ? '🤖' : '👤';
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.style.whiteSpace = 'pre-line';
+  bubble.textContent = text;
+  if (role === 'bot') { div.appendChild(avatar); div.appendChild(bubble); }
+  else { div.appendChild(bubble); div.appendChild(avatar); }
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping(cb) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot'; div.id = 'typing-indicator';
+  div.innerHTML = '<div class="msg-avatar">🤖</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => { const t = document.getElementById('typing-indicator'); if(t) t.remove(); cb(); }, 1000);
+}
+
+// ══════ APPLY MODAL ══════
+function openApply(title) {
+  document.getElementById('applyJobTitle').textContent = 'Position: ' + title;
+  document.getElementById('applyModal').style.display = 'flex';
+}
+function closeApply() {
+  document.getElementById('applyModal').style.display = 'none';
+}
+function submitApply() {
+  alert('✅ Application submitted successfully! Our team will contact you within 2 business days.');
+  closeApply();
+}
+
+// ══════ CONTACT FORM ══════
+function submitContact() {
+  const name = document.getElementById('cf-first').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const msg = document.getElementById('cf-msg').value.trim();
+  if (!name || !email || !msg) { alert('Please fill in all required fields.'); return; }
+  alert('✅ Message sent! We\'ll get back to you within 24 hours. Thank you, ' + name + '!');
+}
+
+// ══════ HIDE TOOLTIP AFTER 5s ══════
+setTimeout(() => {
+  const t = document.getElementById('chatTooltip');
+  if (t) t.style.opacity = '0';
+}, 5000);
+</script>
+</body>
+</html>
